@@ -437,47 +437,12 @@ Priority definitions:
 
 ### 4.10 Reporting and Dashboard
 
-Admin dashboard:
+Dashboard and report requirements:
 
-- Total sellers.
-- Active sellers.
-- Total products.
-- Total inventory quantity.
-- Total sales.
-- Daily and monthly revenue.
-- Total refunds.
-- Sales by seller.
-- Sales by cashier.
-- Payment method breakdown.
-- Low-stock products.
-- Cashier shift summaries.
-
-Seller dashboard:
-
-- Own product count.
-- Own inventory quantities.
-- Total sold products.
-- Gross sales.
-- Refund totals.
-- Pending seller balance.
-- Recent transactions.
-
-Cashier dashboard:
-
-- Current shift.
-- Opening cash.
-- Completed sales.
-- Total cash collected.
-- Total digital payments recorded.
-- Expected closing cash.
-
-Inventory dashboard:
-
-- Total products in stock.
-- Low-stock products.
-- Recent stock receipts.
-- Recent stock adjustments.
-- Stock movement history.
+- RPT-001 (P0): Admin dashboard shows total and active sellers, total products and inventory, sales, daily and monthly revenue, refunds, sales by seller and cashier, payment-method breakdown, low-stock products, and cashier shift summaries.
+- RPT-002 (P0): Seller dashboard shows the seller's own product count, inventory, sold products, gross sales, refunds, pending balance, and recent transactions.
+- RPT-003 (P0): Cashier dashboard shows the current shift, opening cash, completed sales, cash and digital payments recorded, and expected closing cash.
+- RPT-004 (P0): Inventory dashboard shows products in stock, low-stock products, recent receipts and adjustments, and stock movement history.
 
 ---
 
@@ -1397,6 +1362,78 @@ Implement:
 - Deployment configuration.
 
 Exit criteria: All P0 requirements and acceptance tests pass.
+
+### 12.1 Versioned Implementation TODO
+
+This checklist is the implementation tracker for the functional requirements above. Check an item only after its requirements, tests, and Definition of Done have been satisfied. Requirement IDs are the stable implementation references; grouped IDs share one coherent implementation task and suggested commit.
+
+Target versions are planning targets, not existing tags or releases:
+
+- **v1.0.0:** P0 requirements needed for the initial release.
+- **v1.1.0:** P1 important enhancements.
+- **v2.0.0:** P2 future enhancements.
+
+Commit entries are proposed commit subjects, not claims that commits have already been created. Keep commits scoped to the listed requirements and include their IDs in the commit subject.
+
+#### Authentication and Access Management
+
+- [ ] **IAM-001–IAM-003** — Email/password login, secure password hashing, access tokens, and refresh sessions. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(iam): implement secure login and token sessions [IAM-001..IAM-003]`
+- [ ] **IAM-004–IAM-007** — Supported roles, explicit permissions, multiple role assignments, and assignment-based resource access. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(iam): enforce role and permission assignments [IAM-004..IAM-007]`
+- [ ] **IAM-008–IAM-009** — Block suspended accounts and audit sensitive actions. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(iam): block suspended users and audit sensitive actions [IAM-008..IAM-009]`
+- [ ] **IAM-010–IAM-011** — Password reset, email verification, session revocation, and account security history. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(iam): add account recovery and session security [IAM-010..IAM-011]`
+
+#### Seller Management
+
+- [ ] **SEL-001–SEL-004** — Admin seller registration and lifecycle controls, unique business profiles, and owner accounts. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(seller): add seller registration and approval [SEL-001..SEL-004]`
+- [ ] **SEL-005–SEL-007** — Seller-owned profile updates, seller data isolation, and stock visibility. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(seller): enforce seller ownership and stock access [SEL-005..SEL-007]`
+- [ ] **SEL-008–SEL-009** — Commission configuration, seller statements, and settlement history. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(seller): add commissions and settlement statements [SEL-008..SEL-009]`
+
+#### Product Management
+
+- [ ] **CAT-001–CAT-005** — Product creation and ownership, required catalog fields, seller-scoped SKU uniqueness, and barcode policy. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(catalog): add products and enforce identifiers [CAT-001..CAT-005]`
+- [ ] **CAT-006–CAT-009** — Product statuses, authorized approval/publication, seller ownership checks, and audited price changes. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(catalog): enforce product lifecycle and ownership [CAT-006..CAT-009]`
+- [ ] **CAT-010** — Multiple product images. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(catalog): support product images [CAT-010]`
+- [ ] **CAT-011–CAT-013** — Categories and subcategories, product variants, and product-specific discounts. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(catalog): add categories variants and discounts [CAT-011..CAT-013]`
+
+#### Central Inventory Management
+
+- [ ] **INV-001–INV-004** — Centralized, location-based stock balances with on-hand, reserved, and calculated available quantities. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(inventory): add location stock balances [INV-001..INV-004]`
+- [ ] **INV-005–INV-008** — Prevent seller stock edits; support stock receipt requests, receipt confirmation, and reasoned adjustments. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(inventory): add controlled stock receiving and adjustments [INV-005..INV-008]`
+- [ ] **INV-009–INV-011** — Immutable stock movements, nonnegative stock enforcement, and movement actor/details. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(inventory): record and validate stock movements [INV-009..INV-011]`
+- [ ] **INV-012–INV-014** — POS stock reservations, sale consumption, and reservation release on cancellation. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(inventory): reserve and consume stock for sales [INV-012..INV-014]`
+- [ ] **INV-015–INV-017** — Low-stock notifications, location transfers, and inventory counting/reconciliation. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(inventory): add alerts transfers and reconciliation [INV-015..INV-017]`
+
+#### POS and Cashier Management
+
+- [ ] **POS-001–POS-006** — Cashier accounts and counter assignments, assignment requests, shift eligibility, and shift opening/closing with opening cash. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(pos): add cashier assignments and shifts [POS-001..POS-006]`
+- [ ] **POS-007–POS-013** — Product search, multi-item and multi-seller sales, totals, server-side price and stock checks, and authorized discounts. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(pos): build validated multi-seller checkout [POS-007..POS-013]`
+- [ ] **POS-014–POS-019** — Supported payments, unique overall receipts, seller item breakdowns, cashier history, and immutable completed transactions. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(pos): complete sales and generate receipts [POS-014..POS-019]`
+- [ ] **POS-020–POS-022** — Split payments, audited receipt reprints, and shift reconciliation/cash variance reports. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(pos): add payment splits and shift reconciliation [POS-020..POS-022]`
+
+#### Sales Management
+
+- [ ] **SALE-001–SALE-007** — Sale and item records, seller/product references, item snapshots, cashier/counter/shift, totals, date, and receipt number. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(sales): persist completed sale details [SALE-001..SALE-007]`
+- [ ] **SALE-008–SALE-010** — Seller-scoped sale reporting, admin transaction access, and pre-completion cancellation. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(sales): enforce seller views and cancellation rules [SALE-008..SALE-010]`
+- [ ] **SALE-011** — Filter sales by date, seller, cashier, and payment method. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(sales): add transaction report filters [SALE-011]`
+
+#### Payment Management
+
+- [ ] **PAY-001–PAY-008** — Payment recording and methods, sale references and balance validation, confirmed-payment completion, payment details, failure/cancellation, and duplicate-submission protection. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(payments): record and validate sale payments [PAY-001..PAY-008]`
+- [ ] **PAY-009–PAY-010** — Payment-provider integrations and payment reconciliation. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(payments): integrate providers and reconciliation [PAY-009..PAY-010]`
+
+#### Refund Management
+
+- [ ] **REF-001–REF-008** — Authorized refunds linked to original sales/payments, refundable-amount limits, reasons, actor/approval records, compensating entries, and inspected returns before restocking. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(refunds): add audited refund workflow [REF-001..REF-008]`
+- [ ] **REF-009** — Partial refunds and item-level returns. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(refunds): support partial item returns [REF-009]`
+
+#### Seller Financial Management
+
+- [ ] **FIN-001–FIN-005** — Seller gross sales, attributed discounts/refunds, seller financial records, admin-wide balances, and seller-scoped summaries. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(finance): add seller financial summaries [FIN-001..FIN-005]`
+- [ ] **FIN-006–FIN-008** — Mall commissions, seller payouts/settlements, and seller statements. **Priority:** P1 · **Target:** v1.1.0 · **Commit:** `feat(finance): add commissions payouts and statements [FIN-006..FIN-008]`
+
+#### Reporting and Dashboard
+
+- [ ] **RPT-001–RPT-004** — Admin, seller, cashier, and inventory dashboards with the metrics defined in section 4.10; enforce each viewer's access scope. **Priority:** P0 · **Target:** v1.0.0 · **Commit:** `feat(reports): add role-scoped operational dashboards [RPT-001..RPT-004]`
 
 ---
 

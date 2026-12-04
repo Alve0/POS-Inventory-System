@@ -1,0 +1,26 @@
+# Version control
+.git
+.gitignore
+
+# Secrets and environment variables
+
+
+*.pem
+*.key
+
+# Dependencies (install these inside the container instead)
+node_modules/
+__
+
+# Build outputs & logs
+dist/
+build/
+*.log
+
+# Docker & IDE files
+.dockerignore
+Dockerfile*
+docker-compose*
+.vscode/
+.idea/
+.DS_Store
